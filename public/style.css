@@ -1,0 +1,325 @@
+:root {
+  --bg-dark: #07150e;
+  --bg-jungle: #0a1f15;
+  --primary-green: #2e7d32;
+  --accent-moss: #81c784;
+  --text-main: #e8f5e9;
+  --text-muted: #a5d6a7;
+  --bubble-bot: #163020;
+  --bubble-user: #1e462d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background Effects */
+.mist-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(129, 199, 132, 0.05) 0%,
+    transparent 60%
+  );
+  animation: mistMove 20s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes mistMove {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-10%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.leaf-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 C 20 20, 80 20, 90 50 C 80 80, 20 80, 10 50 Z" fill="rgba(129,199,132,0.02)"/></svg>');
+  background-size: 150px;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main App Container */
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  height: 95vh;
+  background: rgba(10, 31, 21, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(129, 199, 132, 0.2);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Header */
+.app-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid rgba(129, 199, 132, 0.1);
+  background: rgba(10, 31, 21, 0.95);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary-green), var(--accent-moss));
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header-info h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.header-info p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Chat Area */
+.chat-container {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-container::-webkit-scrollbar-thumb {
+  background: rgba(129, 199, 132, 0.3);
+  border-radius: 3px;
+}
+
+.message {
+  display: flex;
+  max-width: 85%;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-message {
+  align-self: flex-end;
+}
+
+.bot-message {
+  align-self: flex-start;
+}
+
+.message-content {
+  padding: 14px 18px;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  word-wrap: break-word;
+}
+
+.bot-message .message-content {
+  background-color: var(--bubble-bot);
+  border-radius: 20px 20px 20px 2px; /* Leaf shape */
+  border: 1px solid rgba(129, 199, 132, 0.1);
+  color: var(--text-main);
+}
+
+.user-message .message-content {
+  background-color: var(--bubble-user);
+  border-radius: 20px 20px 2px 20px; /* Leaf shape */
+  border: 1px solid rgba(129, 199, 132, 0.2);
+  color: #ffffff;
+}
+
+/* Markdown parsing basic styles */
+.message-content p {
+  margin-bottom: 8px;
+}
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+.message-content strong {
+  color: var(--accent-moss);
+}
+
+/* Thinking Indicator */
+.typing-indicator-container {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(to right, rgba(22, 48, 32, 0.8), transparent);
+  border-left: 3px solid var(--accent-moss);
+  margin: 0 20px 10px 20px;
+  border-radius: 4px;
+}
+
+.thinking-text {
+  font-size: 0.9rem;
+  color: var(--accent-moss);
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.dots {
+  animation: ellipsis 1.5s infinite steps(4, end);
+  display: inline-block;
+  width: 20px;
+}
+
+@keyframes ellipsis {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 -10% 0 0);
+  }
+}
+
+.mist-pulse {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-moss);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 4px rgba(129, 199, 132, 0.4);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+}
+
+/* Footer & Input */
+.app-footer {
+  padding: 16px 20px;
+  background: rgba(10, 31, 21, 0.95);
+  border-top: 1px solid rgba(129, 199, 132, 0.1);
+}
+
+#chat-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#message-input {
+  flex: 1;
+  background: rgba(22, 48, 32, 0.6);
+  border: 1px solid rgba(129, 199, 132, 0.2);
+  padding: 14px 20px;
+  border-radius: 30px;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#message-input:focus {
+  border-color: var(--accent-moss);
+  background: rgba(22, 48, 32, 0.8);
+  box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.1);
+}
+
+#message-input::placeholder {
+  color: rgba(165, 214, 167, 0.5);
+}
+
+#send-button {
+  background: var(--primary-green);
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.4);
+}
+
+#send-button:hover {
+  background: var(--accent-moss);
+  transform: scale(1.05);
+}
+
+#send-button:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app-container {
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+}
