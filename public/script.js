@@ -26,7 +26,6 @@ function appendMessage(role, text) {
 
   messageDiv.appendChild(contentDiv);
   chatContainer.appendChild(messageDiv);
-  chatContainer.scrollTop = chatContainer.scrollHeight;
 
   return contentDiv; // Return so we can append text if streaming
 }
@@ -44,7 +43,6 @@ chatForm.addEventListener("submit", async (e) => {
 
   // Show thinking indicator
   typingIndicator.style.display = "flex";
-  chatContainer.scrollTop = chatContainer.scrollHeight;
 
   try {
     const response = await fetch("/api/chat", {
@@ -96,7 +94,6 @@ chatForm.addEventListener("submit", async (e) => {
                 // Append text chunk
                 finalResponseText += data.text;
                 botContentDiv.innerHTML = parseMarkdown(finalResponseText);
-                chatContainer.scrollTop = chatContainer.scrollHeight;
               } else if (data.type === "done") {
                 // End of stream
               } else if (data.type === "error") {
